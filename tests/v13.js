@@ -24,7 +24,7 @@ for(const prov of ['openai','gemini','seedream','custom']){hits=[];mode='ok';con
  if(prov=='gemini'||prov=='seedream'){for(const m of prov=='gemini'?['safe-gem','safe-gem2']:['safe-sd']){hits=[];mode=m;await go(p);const t=await p.$eval('#wbErr',e=>e.innerText);R.push([m,/安全审核/.test(t)&&hits.length==1&&!/检查 API 设置/.test(t),t.slice(0,80)+' hits '+hits.length])}mode='ok'}
  if(prov=='custom')R.push(['custom via proxy',hits.every(h=>/\/api\/proxy/.test(h)&&/relay\.example/.test(h)),hits[0]]);
  if(prov=='openai'){await p.screenshot({path:S+'d-result.png'});
-  {await p.evaluate(()=>{document.querySelector('details.adv').open=true;const x=document.querySelector('#wbExtra');x.value='性感紧身露背比基尼，sexy tight backless bikini, emphasizing her curves';x.dispatchEvent(new Event('input',{bubbles:true}))});
+  {await p.evaluate(()=>{document.querySelector('#studio details.adv').open=true;const x=document.querySelector('#wbExtra');x.value='性感紧身露背比基尼，sexy tight backless bikini, emphasizing her curves';x.dispatchEvent(new Event('input',{bubbles:true}))});
    const on0=await p.$eval('#wbNeutral',e=>e.checked);mode='ok';bodies=[];await go(p);const bOn=bodies.join(' ');
    await p.$eval('#wbNeutral',e=>e.scrollIntoView({block:'center'}));await p.screenshot({path:SS+'v15-toggle.png'});
    await p.click('#wbNeutral');bodies=[];await go(p);const bOff=bodies.join(' ');
@@ -58,11 +58,11 @@ mode='ok';{const {c,p}=await setup('openai',{width:390,height:844},true);await g
 // dark across pages
 const c=await b.newContext({viewport:{width:1366,height:900},colorScheme:'dark'});const p=await c.newPage();p.on('pageerror',e=>errs.push('dark: '+e.message));await p.addInitScript(()=>{localStorage.setItem('theme','dark');localStorage.setItem('introX','1')});
 for(const [n,u] of [['fav','/#fav'],['recent','/#recent'],['404','/nope']]){await p.goto(U+u);await p.waitForTimeout(1500);await p.screenshot({path:S+'dark-'+n+'.png'});const bg=await p.evaluate(()=>getComputedStyle(document.body).backgroundColor);R.push(['dark '+n,!/255, 255, 255/.test(bg),bg])}
-await p.goto(U+'/');await p.waitForFunction(()=>APP.ITEMS&&Object.keys(APP.ITEMS).length,null,{timeout:15000});const href=await p.evaluate(async()=>{await APP.load('costume');const k=Object.keys(APP.ITEMS).find(k=>APP.ITEMS[k].type=='costume');return '/costume/'+APP.ITEMS[k].id+'/'});await p.goto(U+href);await p.waitForTimeout(800);await p.screenshot({path:S+'dark-seo.png'});R.push(['dark seo',!/255, 255, 255/.test(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor)),href]);
+await p.goto(U+'/#pose');await p.waitForFunction(()=>APP.ITEMS&&Object.keys(APP.ITEMS).length,null,{timeout:15000});const href=await p.evaluate(async()=>{await APP.load('costume');const k=Object.keys(APP.ITEMS).find(k=>APP.ITEMS[k].type=='costume');return '/costume/'+APP.ITEMS[k].id+'/'});await p.goto(U+href);await p.waitForTimeout(800);await p.screenshot({path:S+'dark-seo.png'});R.push(['dark seo',!/255, 255, 255/.test(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor)),href]);
 // combo + long/extreme
-await p.goto(U+'/');await p.waitForFunction(()=>APP.ITEMS&&document.querySelector('.card'),null,{timeout:15000});
+await p.goto(U+'/#pose');await p.waitForFunction(()=>APP.ITEMS&&document.querySelector('.card'),null,{timeout:15000});
 await p.evaluate(()=>{const ks=Object.keys(APP.ITEMS).slice(0,12);ks.forEach(k=>APP.toggleSel(k));const c=document.querySelector('.card .info h3');if(c)c.textContent='超长标题测试'.repeat(20);document.querySelector('#nFav')&&(document.querySelector('#nFav').textContent='9999')});await p.waitForTimeout(500);await p.screenshot({path:S+'dark-combo.png'});
-const ov=await p.evaluate(()=>[...document.querySelectorAll('.card,.tray-h,#tray,.tabs')].filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>e.className||e.id).slice(0,5));R.push(['no overflow',!ov.length,JSON.stringify(ov)]);
+const ov=await p.evaluate(()=>[...document.querySelectorAll('.card,.tray-h,#tray')].filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>e.className||e.id).slice(0,5));R.push(['no overflow',!ov.length,JSON.stringify(ov)]);
 const cb=await p.$eval('.cbtns button',e=>e.getBoundingClientRect().width);R.push(['card btn size',cb>=40,cb]);
 await c.close();await b.close();
 R.forEach(r=>console.log((r[1]?'PASS ':'FAIL ')+r[0]+' — '+r[2]));console.log('errors',errs);})();

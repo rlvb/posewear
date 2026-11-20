@@ -8,7 +8,7 @@
 
 # PoseWear 衣姿
 
-Pose, outfit and portrait reference galleries with bilingual prompts, plus a bring-your-own-key AI try-on studio that runs in your browser.
+Pose, outfit and portrait reference galleries with bilingual prompts, plus a bring-your-own-key AI try-on studio. This fork adds an Amazon apparel listing workflow as the home screen.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-black)](LICENSE)
 [![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-f38020?logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
@@ -20,6 +20,38 @@ Pose, outfit and portrait reference galleries with bilingual prompts, plus a bri
 <img src="docs/home.jpg" alt="Home" width="900">
 
 </div>
+
+## Amazon apparel workflow
+
+This repository is a fork of [atuizz/posewear](https://github.com/atuizz/posewear) aimed at producing Amazon clothing images. The site opens on **Amazon**. Galleries and the try-on studio stay available.
+
+1. Enter a SKU and upload your own product photos (flat lay, ghost mannequin, hanger, or white background; front, back, and detail). Optional type, color, fabric, and a note are added to the prompt.
+2. Pick a US/EU model: gender, age, body (including petite and plus size), skin tone, and hair. Or upload a model photo, or choose one from the portrait gallery.
+3. Catalog shots use fixed angles (front, back, side, detail). Lifestyle shots can use a built-in e-commerce pose or a sketch from the pose gallery, in a street, studio, beach, office, or home scene.
+4. Generate the set in one run. Prompts tell the model to keep the garment's design, color, print, logo placement, and fit faithful to the uploaded photos.
+5. The browser exports JPEG. The main image is checked for a pure white background, a square frame, and 2000×2000 pixels. The zip uses Amazon's names: `SKU.MAIN.jpg`, `SKU.PT01.jpg`, and so on.
+
+Main images follow Amazon's published apparel guidance: pure white RGB 255,255,255, JPEG, sRGB, square, 2000 px on the long side (zoom generally needs at least 1600, and the long side must not exceed 10000). A+ modules are exported at each module's published minimum size in a separate `SKU-aplus.zip`, so the catalog zip only contains `MAIN` / `PT` files.
+
+Without an API key, **Offline demo** runs the same export and does not call a model. Real generation still uses OpenAI, Gemini, Doubao, or a custom OpenAI-compatible relay. The 18+ toggle now lives in Settings and is off by default.
+
+Listing copy (title, bullets, search terms) is not included.
+
+### Deploy this fork
+
+Assets are not in the repo. Build locally, then upload `dist/` to Cloudflare Pages:
+
+```bash
+git clone https://github.com/rlvb/posewear.git && cd posewear
+npm install
+pip install pillow
+python3 scripts/fetch-assets.py
+POSEWEAR_SITE=https://<your-project>.pages.dev python3 build.py
+npx wrangler login
+npx wrangler pages deploy dist --project-name <your-project>
+```
+
+`functions/api/proxy.js` deploys with the site and only forwards API requests. The code stays MIT. Image copyright remains with the original authors; see Acknowledgements. Upstream is [atuizz/posewear](https://github.com/atuizz/posewear).
 
 ## Features
 
@@ -41,6 +73,12 @@ Pose, outfit and portrait reference galleries with bilingual prompts, plus a bri
 | Custom relay | Base URL, key and model | any | OpenAI-compatible; choose edits (multipart) or generations (JSON) |
 
 ## Changelog
+
+### 2026-11-20 · Amazon apparel
+
+- Home is now the Amazon workflow: upload your own garment photos, pick a model, and generate a main image plus back, side, detail, and lifestyle shots.
+- Browser export to 2000×2000 JPEG and a SKU-named zip. A+ module sizes are packed separately.
+- The 18+ toggle moved into Settings and is no longer in the top bar.
 
 ### 2026-11-19 · Anime outfits library
 
@@ -64,7 +102,7 @@ Pose, outfit and portrait reference galleries with bilingual prompts, plus a bri
 You need Python 3.9+ with Pillow. Tests and deploys also need Node.js 18+.
 
 ```bash
-git clone https://github.com/atuizz/posewear.git && cd posewear
+git clone https://github.com/rlvb/posewear.git && cd posewear
 pip install pillow
 python3 scripts/fetch-assets.py   # downloads data and images from the original galleries (several GB)
 python3 build.py                  # outputs dist/

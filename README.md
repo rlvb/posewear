@@ -25,7 +25,43 @@
 
 衣姿是一个纯静态的参考图站点：三套素材库都能直接浏览、搜索和复制提示词。挑中的服装和姿势可以带到试穿工作台，配上你自己的照片和模型 API，生成试穿图。
 
+这个仓库是 [atuizz/posewear](https://github.com/atuizz/posewear) 的分支，给自己做亚马逊服装主图用。打开站点先进入「亚马逊」；姿势库、服装库和试穿都还在。
+
 不需要注册，也没有后端数据库。密钥、收藏和生成记录都只保存在你的浏览器里。
+
+## 亚马逊服饰图
+
+上传你自己的商品图（平铺、隐形人台、挂拍或白底，正面、背面、细节都可以多张），选美国站 / 欧洲站的模特，一次生成一套上架图。
+
+| 步骤 | 做什么 |
+|---|---|
+| 商品 | 填 SKU，上传商品图。品类、颜色、面料、备注会写进提示词 |
+| 模特 | 选性别、年龄、身材（含娇小和大码）、肤色、发型，或上传自己的模特照，也可以从人像库选 |
+| 姿势 | 主图、背面、侧面、细节用固定的目录机位。场景图可以用内置的电商姿势，或从姿势库选一张线稿 |
+| 出图 | 主图（正面、纯白底）、背面、侧面、细节、场景（街拍、影棚、海滩、办公室、居家）。提示词要求款式、颜色、印花、logo 位置和版型跟商品图一致 |
+| 导出 | 在浏览器里做成 JPEG。主图核对白底、1:1、2000×2000。ZIP 文件名是 `SKU.MAIN.jpg`、`SKU.PT01.jpg`…… |
+
+主图按亚马逊服装成像的公开要求处理：纯白背景 RGB 255,255,255、JPEG、sRGB、正方形，长边 2000 像素（缩放要求一般是长边至少 1600，且不超过 10000）。A+ 按各模块公布的最小尺寸另存，放在单独的 `SKU-aplus.zip` 里，不跟主图包混在一起，避免后台认不出文件名。
+
+没有 API Key 时，可以点「离线演示」先把导出走通，不会请求模型。正式出图仍用原来的 OpenAI、Gemini、豆包或自定义中转，Key 只存在本机。18+ 开关从顶栏挪到「设置」里，默认关闭。
+
+标题、五点描述和搜索词这次没做。
+
+### 部署这个分支
+
+素材不在仓库里，和上游一样先在本机构建，再把 `dist/` 传到 Cloudflare Pages：
+
+```bash
+git clone https://github.com/rlvb/posewear.git && cd posewear
+npm install
+pip install pillow
+python3 scripts/fetch-assets.py
+POSEWEAR_SITE=https://<你的项目名>.pages.dev python3 build.py
+npx wrangler login
+npx wrangler pages deploy dist --project-name <你的项目名>
+```
+
+`functions/api/proxy.js` 会一起部署，只转发 API 请求。代码仍是 MIT，图片版权归原作者，见文末致谢。上游项目是 [atuizz/posewear](https://github.com/atuizz/posewear)。
 
 ## 功能
 
@@ -54,6 +90,12 @@
 
 ## 更新日志
 
+### 2026-11-20 · 亚马逊服饰图
+
+- 首页改为亚马逊出图：上传自己的商品图，选模特，一次生成主图、背面、侧面、细节和场景图。
+- 浏览器内导出 2000×2000 JPEG，以及按 SKU 命名的 ZIP；A+ 模块尺寸单独打包。
+- 18+ 开关移入设置，顶栏不再放。
+
 ### 2026-11-19 · 动画服装库上线
 
 - 新增「动画服装」栏目：接入上游 COSTUME-ANIME-DB（[@giaaibusi](https://x.com/giaaibusi)）的 **1320 套**动画风穿搭，与写实服装同为 8 个分类（春 197 / 夏 237 / 秋 230 / 冬 232 / 内衣 197 / 派对礼服 36 / 泳装 52 / 性感 139），每套附中英文提示词。
@@ -76,7 +118,7 @@
 需要 Python 3.9+ 和 Pillow；测试与部署另外需要 Node.js 18+。
 
 ```bash
-git clone https://github.com/atuizz/posewear.git && cd posewear
+git clone https://github.com/rlvb/posewear.git && cd posewear
 pip install pillow
 
 # 1. 从原作者的图库下载数据和图片到 ./assets-raw（数 GB，耗时较长）
@@ -127,6 +169,7 @@ U=https://posewear.pages.dev node tests/v12.js   # 直接测线上
 src/                    前端源码，无框架
   app.js                图库、搜索筛选、收藏最近、灯箱、路由
   studio.js             试穿工作台：服务商适配、进度、结果、历史、减少误拦截
+  amazon.js             亚马逊服饰图：商品图、模特、整套出图、规格导出
   extras.js             批量操作、导入导出
   style.css             样式（含深色模式）
   sw.js / zip.js        离线缓存 / 打包下载

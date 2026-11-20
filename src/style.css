@@ -28,7 +28,8 @@ body.scrolled .top{box-shadow:0 1px 0 var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .mark{width:34px;height:34px;display:grid;place-items:center;background:var(--ac);color:#fff;font:700 17px/1 var(--sans);border-radius:10px}
 .wm b{font-size:18px;font-weight:700;letter-spacing:.02em}
-.tabs{position:relative;display:flex;gap:2px;flex:none}
+.tabs{position:relative;display:flex;gap:2px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
 .tabs button{background:transparent;padding:10px 16px;font-size:15px;font-weight:600;color:var(--tx2);position:relative}
 .tabs button:hover{color:var(--tx);background:var(--sf)}.tabs button.on{background:var(--tx);color:var(--bg)}
 .tabs button i{font-style:normal;font-weight:400;font-size:12px;opacity:.55;margin-left:4px}
@@ -535,3 +536,55 @@ button:active:not(:disabled){transform:scale(.97)}.tabs button:active,.chip:acti
 
 .ssr .ssl{display:block;height:100%}.ssr .ph{cursor:pointer}.ssr h3 a{color:inherit;text-decoration:none}
 .seoc{max-width:var(--w);margin:0 auto;padding:28px 24px 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;border-top:1px solid var(--line);font-size:13px}.seoc h4{margin:0 0 8px;font-size:13px;color:var(--mu);font-weight:600}.seoc a{display:inline-block;margin:0 12px 6px 0;color:inherit;text-decoration:none}.seoc a:hover{text-decoration:underline}
+/* 亚马逊服饰图 */
+body.amz .bar,body.amz .filters,body.amz .grid,body.amz #empty,body.amz #sentinel,body.amz .top .search,body.amz .hero,body.amz .foot,body.amz .intro,body.amz .annbar,body.amz #toTop,body.amz .seoc,body.amz #depthNote,body.amz #porNote{display:none!important}
+body.amz .tools{margin-left:auto}
+body.amz{background:#fafafa}[data-theme=dark] body.amz{background:var(--bg)}
+body.amz .top{background:#fafafa}[data-theme=dark] body.amz .top{background:var(--bg)}
+body.amz .intro,body.amz .annbar{display:none}
+@media(min-width:861px){body.amz{overflow:hidden}}
+#amazon{padding:0 16px 16px;height:calc(100dvh - var(--hdr,72px))}
+.az-app{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr) minmax(280px,320px);gap:14px;height:100%;max-width:1680px;margin:0 auto}
+.az-l,.az-r{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto;scrollbar-width:thin;padding:2px}
+.az-c{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;background:var(--bg2);border-radius:20px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 0 0 1px rgba(0,0,0,.03)}
+.az-l .step{padding:12px 14px 14px;border-radius:18px}
+#amazon textarea,#azPrompt{width:100%;font:13px/1.55 var(--sans);color:var(--tx);background:var(--sf);border:1.5px solid transparent;border-radius:12px;padding:10px 12px;resize:vertical}
+#amazon textarea:focus{outline:0;border-color:var(--tx);background:var(--bg2)}
+#azPrompt{min-height:160px}
+.az-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#azDrop{min-height:92px}
+.az-garm{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.az-thumb{position:relative;width:72px;height:72px}
+.az-thumb img{width:72px;height:72px;object-fit:cover;border-radius:12px;background:#fff}
+.az-thumb button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;padding:0;border-radius:50%;background:var(--tx);color:var(--bg);font-size:12px}
+.az-k{font-size:12px;font-weight:700;color:var(--mu);margin:8px 0 4px}
+.az-top{display:flex;flex-direction:column;gap:8px}
+.az-top .fine{margin:0}
+.az-empty{margin:auto;text-align:center;color:var(--mu);padding:48px 16px}
+.az-empty b{display:block;color:var(--tx);font-size:16px;margin-bottom:6px}
+.az-mainrow{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);gap:12px;align-items:start}
+.az-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.az-card{background:var(--sf);border-radius:16px;overflow:hidden}
+.az-card img{width:100%;height:auto;max-height:460px;aspect-ratio:1;object-fit:contain;background:#fff;display:block}
+.az-cap{padding:8px 10px 10px;display:flex;flex-direction:column;gap:4px}
+.az-cap b{font-size:13px}.az-cap small{color:var(--mu);font-size:11.5px;line-height:1.4}
+.az-check{list-style:none;margin:0;padding:12px;background:var(--sf);border-radius:16px;display:flex;flex-direction:column;gap:8px}
+.az-check li{font-size:13px;line-height:1.45;padding-left:22px;position:relative}
+.az-check li::before{position:absolute;left:0;font-weight:700}
+.az-check li.ok::before{content:"✓";color:var(--ok)}
+.az-check li.warn::before{content:"!";color:#d9822b}
+.az-check li.bad::before{content:"×";color:var(--bad)}
+.az-busy{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px 4px}
+.az-exp{display:flex;flex-direction:column;gap:8px;padding-bottom:8px}
+.az-adult{display:flex;gap:12px;align-items:flex-start}
+.az-adult .fine{margin:0}
+#amazon .err{background:#fff1f3;color:#9d1230;border-radius:14px;padding:12px 14px}
+[data-theme=dark] #amazon .err{background:#2a1a1d;color:#ffb3c0}
+#amazon .adv{background:transparent}
+@media(max-width:1080px){.az-mainrow{grid-template-columns:1fr}}
+@media(max-width:860px){
+ #amazon{height:auto;padding:8px 10px 160px}
+ .az-app{grid-template-columns:1fr;height:auto}
+ .az-l,.az-r,.az-c{overflow:visible}
+ .az-r .gobar{position:fixed;left:0;right:0;bottom:0;z-index:30;border-radius:18px 18px 0 0}
+}
